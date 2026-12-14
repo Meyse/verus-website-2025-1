@@ -69,5 +69,5 @@ Use these rules when applying the current Verus homepage design language to othe
 
 ### Verification
 
-- Run `yarn lint` after component edits.
+- Run `pnpm lint` after component edits.
 - Check mobile and desktop layouts when section heights, headings, or button rows change.

@@ -24,6 +24,7 @@ export function DreamAnnouncementBar({onClick}: DreamAnnouncementBarProps) {
     <Link
       href="/dream"
       aria-label="Read more about DREAM"
+      data-menu-bridge
       className="group/bar relative block overflow-hidden border-t border-blue-400/30 bg-[url('/img/dream/dream-announcement-wave.png')] bg-cover bg-center text-white shadow-[0_10px_30px_-20px_rgba(49,101,212,0.9)] before:absolute before:inset-0 before:bg-blue-950/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70"
       onClick={onClick}
     >

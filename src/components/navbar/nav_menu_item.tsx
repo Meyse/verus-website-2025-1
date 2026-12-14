@@ -34,7 +34,9 @@ export function NavMenuItem({title, href, children}: NavMenuItemProps) {
   // Otherwise, render a dropdown menu
   return (
     <NavigationMenuItem>
-      <NavigationMenuTrigger className="text-[15px] font-semibold text-black opacity-75 hover:underline hover:opacity-100 data-[state=open]:opacity-100 dark:text-white">
+      {/* h-[70px] fills the header, so there is no gap between the
+          trigger and the banner or menu below it. */}
+      <NavigationMenuTrigger className="h-[70px] text-[15px] font-semibold text-black opacity-75 hover:underline hover:opacity-100 data-[state=open]:opacity-100 dark:text-white">
         {title}
         <ChevronDown className="ml-1 h-4 w-4 transition-transform duration-200 group-data-[state=open]:rotate-180" />
       </NavigationMenuTrigger>
