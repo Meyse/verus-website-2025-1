@@ -1,4 +1,5 @@
 import {communityMembers} from '@/data/people/community-members'
+import {securityContributors} from '@/data/people/security-contributors'
 import {teamMembers} from '@/data/people/team-members'
 
 import {cn} from '@/lib/utils'
@@ -67,6 +68,18 @@ export function PeopleSections() {
           />
         ))}
       </div>
+
+      <div className="border-t border-gray-200 px-8 py-8 dark:border-gray-800 md:px-10">
+        <h2 className="font-display text-[30px] font-medium tracking-tight text-gray-800 dark:text-white">
+          Security report contributors
+        </h2>
+        <p className="mt-3 max-w-[760px] text-[15px] leading-relaxed tracking-normal text-gray-600 dark:text-gray-300 md:text-[17px]">
+          Thank you to everyone who has reported security issues and helped make
+          Verus safer.
+        </p>
+      </div>
+
+      <CommunityList members={securityContributors} />
 
       <div className="border-t border-gray-200 px-8 py-8 dark:border-gray-800 md:px-10">
         <h2 className="font-display text-[30px] font-medium tracking-tight text-gray-800 dark:text-white">
