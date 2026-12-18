@@ -6,32 +6,55 @@ export type CommunityListProps = {
   members: CommunityMember[]
 }
 
-export function CommunityList({members}: CommunityListProps) {
-  return (
-    <div className="grid grid-cols-2 border-gray-200 dark:border-gray-800 md:grid-cols-3 lg:grid-cols-4">
-      {members.map((member, index) => {
-        const isMdLeftColumn = index % 3 === 0
-        const isLgLeftColumn = index % 4 === 0
+const cellClassName =
+  'min-w-0 border-l border-t border-gray-200 dark:border-gray-800'
 
-        return (
+// Static class names so Tailwind can see them. The last item stretches to
+// the end of an incomplete row instead of leaving empty cells.
+const lastItemSpan: Record<number, Record<number, string>> = {
+  2: {2: 'col-span-2'},
+  3: {2: 'md:col-span-2', 3: 'md:col-span-3'},
+  4: {2: 'lg:col-span-2', 3: 'lg:col-span-3', 4: 'lg:col-span-4'},
+}
+
+function getLastItemClassName(count: number) {
+  return [2, 3, 4]
+    .map((columns) => {
+      const remainder = count % columns
+      if (remainder !== 0) return lastItemSpan[columns][columns - remainder + 1]
+      // Undo the smaller breakpoint's span when this one is already full
+      return columns === 4
+        ? 'lg:col-span-1'
+        : columns === 3
+          ? 'md:col-span-1'
+          : ''
+    })
+    .filter(Boolean)
+    .join(' ')
+}
+
+export function CommunityList({members}: CommunityListProps) {
+  const lastItemClassName = getLastItemClassName(members.length)
+
+  // Each cell draws its own top/left line; the -mt-px/-ml-px offset and the
+  // clipping wrapper hide the outer edges, so any column count and any
+  // incomplete last row render cleanly.
+  return (
+    <div className="overflow-hidden">
+      <div className="-ml-px -mt-px grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        {members.map((member, index) => (
           <div
             key={`${member.name}-${index}`}
-            className={[
-              'min-w-0 border-gray-200 px-4 py-4 dark:border-gray-800 md:px-6',
-              index > 1 ? 'border-t' : '',
-              index % 2 !== 0 ? 'border-l' : '',
-              index >= 3 ? 'md:border-t' : 'md:border-t-0',
-              !isMdLeftColumn ? 'md:border-l' : 'md:border-l-0',
-              index >= 4 ? 'lg:border-t' : 'lg:border-t-0',
-              !isLgLeftColumn ? 'lg:border-l' : 'lg:border-l-0',
-            ].join(' ')}
+            className={`${cellClassName} px-4 py-4 md:px-6 ${
+              index === members.length - 1 ? lastItemClassName : ''
+            }`}
           >
             <p className="truncate text-[14px] font-medium text-gray-700 dark:text-gray-300 md:text-[15px]">
               {member.name}
             </p>
           </div>
-        )
-      })}
+        ))}
+      </div>
     </div>
   )
 }
